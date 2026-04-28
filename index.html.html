@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="ro">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>AutoMarket — Mașini Premium</title>
+  <link rel="stylesheet" href="style.css" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,700;1,400&display=swap" rel="stylesheet" />
+</head>
+<body>
+
+  <!-- CURSOR CUSTOM -->
+  <div class="cursor"></div>
+  <div class="cursor-follower"></div>
+
+  <!-- LOADER -->
+  <div class="loader" id="loader">
+    <div class="loader-logo">AUTO<span>MARKET</span></div>
+    <div class="loader-bar"><div class="loader-fill"></div></div>
+  </div>
+
+  <!-- NAVBAR -->
+  <nav class="navbar" id="navbar">
+    <a href="#" class="nav-logo">AUTO<span>MARKET</span></a>
+    <ul class="nav-links">
+      <li><a href="#masini">Mașini</a></li>
+      <li><a href="#servicii">Servicii</a></li>
+      <li><a href="#despre">Despre</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a href="#contact" class="nav-cta">Contactează-ne</a>
+    <button class="burger" id="burger" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </button>
+  </nav>
+
+  <!-- MOBILE MENU -->
+  <div class="mobile-menu" id="mobileMenu">
+    <ul>
+      <li><a href="#masini" class="mm-link">Mașini</a></li>
+      <li><a href="#servicii" class="mm-link">Servicii</a></li>
+      <li><a href="#despre" class="mm-link">Despre</a></li>
+      <li><a href="#contact" class="mm-link">Contact</a></li>
+    </ul>
+  </div>
+
+  <!-- HERO -->
+  <header class="hero" id="hero">
+    <div class="hero-bg">
+      <img src="https://images.unsplash.com/photo-1544636331-e26879cd4d9b?w=1800&q=80" alt="Hero car" class="hero-img" />
+      <div class="hero-overlay"></div>
+    </div>
+    <div class="hero-content">
+      <p class="hero-tag">— Cel mai bun automarket din Moldova</p>
+      <h1 class="hero-title">Conduce.<br/><em>Visul tău.</em></h1>
+      <p class="hero-sub">Descoperă sute de mașini verificate, prețuri corecte și servicii de top la AutoMarket.</p>
+      <div class="hero-actions">
+        <a href="#masini" class="btn-primary">Explorează Mașini</a>
+        <a href="#contact" class="btn-outline">Vorbește cu un expert</a>
+      </div>
+      <div class="hero-stats">
+        <div class="stat"><span class="stat-num" data-target="850">0</span><span class="stat-label">Mașini Disponibile</span></div>
+        <div class="stat"><span class="stat-num" data-target="12">0</span><span class="stat-label">Ani de Experiență</span></div>
+        <div class="stat"><span class="stat-num" data-target="4800">0</span><span class="stat-label">Clienți Mulțumiți</span></div>
+      </div>
+    </div>
+    <div class="scroll-indicator">
+      <span>Scroll</span>
+      <div class="scroll-line"></div>
+    </div>
+  </header>
+
+  <!-- TICKER -->
+  <div class="ticker">
+    <div class="ticker-track">
+      <span>BMW Serie 5 ★</span><span>Mercedes-Benz E-Class ★</span><span>Audi A6 ★</span>
+      <span>Tesla Model 3 ★</span><span>Volkswagen Passat ★</span><span>Porsche Cayenne ★</span>
+      <span>Toyota Camry ★</span><span>Lexus IS ★</span><span>Range Rover Sport ★</span>
+      <span>BMW Serie 5 ★</span><span>Mercedes-Benz E-Class ★</span><span>Audi A6 ★</span>
+      <span>Tesla Model 3 ★</span><span>Volkswagen Passat ★</span><span>Porsche Cayenne ★</span>
+      <span>Toyota Camry ★</span><span>Lexus IS ★</span><span>Range Rover Sport ★</span>
+    </div>
+  </div>
+
+  <!-- SEARCH BAR -->
+  <section class="search-section">
+    <div class="search-box">
+      <h2>Găsește mașina ta</h2>
+      <div class="search-form">
+        <div class="sf-group">
+          <label>Marcă</label>
+          <select id="brand">
+            <option value="">Toate mărcile</option>
+            <option>BMW</option><option>Mercedes-Benz</option><option>Audi</option>
+            <option>Volkswagen</option><option>Toyota</option><option>Tesla</option>
+            <option>Porsche</option><option>Lexus</option>
+          </select>
+        </div>
+        <div class="sf-group">
+          <label>Preț Max (€)</label>
+          <select id="price">
+            <option value="">Orice preț</option>
+            <option value="10000">10.000 €</option>
+            <option value="20000">20.000 €</option>
+            <option value="40000">40.000 €</option>
+            <option value="80000">80.000 €</option>
+          </select>
+        </div>
+        <div class="sf-group">
+          <label>Tip combustibil</label>
+          <select id="fuel">
+            <option value="">Toate</option>
+            <option>Benzină</option><option>Diesel</option><option>Electric</option><option>Hybrid</option>
+          </select>
+        </div>
+        <button class="btn-search" onclick="filterCars()">Caută</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CAR LISTINGS -->
+  <section class="cars-section" id="masini">
+    <div class="section-header">
+      <p class="section-tag">— Stoc proaspăt</p>
+      <h2>Mașini <em>disponibile</em></h2>
+    </div>
+    <div class="cars-grid" id="carsGrid">
+      <!-- Populated by JS -->
+    </div>
+    <div class="load-more-wrap">
+      <button class="btn-loadmore" id="loadMoreBtn" onclick="loadMore()">Încarcă mai multe</button>
+    </div>
+  </section>
+
+  <!-- SERVICII -->
+  <section class="services-section" id="servicii">
+    <div class="services-inner">
+      <div class="section-header light">
+        <p class="section-tag">— Ce oferim</p>
+        <h2>Servicii <em>complete</em></h2>
+      </div>
+      <div class="services-grid">
+        <div class="service-card">
+          <div class="svc-icon">🔍</div>
+          <h3>Inspecție Gratuită</h3>
+          <p>Fiecare mașină trece printr-o verificare tehnică completă înainte de listare.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon">💳</div>
+          <h3>Finanțare Rapidă</h3>
+          <p>Rate avantajoase cu aprobare în 24h. Colaborăm cu cele mai bune bănci.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon">🔄</div>
+          <h3>Schimb Auto</h3>
+          <p>Dă-ne mașina ta veche și primești o reducere la achiziția celei noi.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon">🛡️</div>
+          <h3>Garanție Extinsă</h3>
+          <p>Cumperi cu încredere. Oferim garanție de până la 2 ani pe toate mașinile.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon">🚗</div>
+          <h3>Test Drive</h3>
+          <p>Programează un test drive gratuit. Te așteptăm la showroom sau venim la tine.</p>
+        </div>
+        <div class="service-card">
+          <div class="svc-icon">📋</div>
+          <h3>Acte la Zi</h3>
+          <p>Toate documentele sunt puse în ordine. Cumperi fără griji administrative.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DESPRE / ABOUT -->
+  <section class="about-section" id="despre">
+    <div class="about-img-wrap">
+      <img src="https://images.unsplash.com/photo-1492144534655-ae79c964c9d7?w=900&q=80" alt="Showroom AutoMarket" />
+      <div class="about-badge">
+        <span class="ab-num">12+</span>
+        <span class="ab-label">Ani pe piață</span>
+      </div>
+    </div>
+    <div class="about-content">
+      <p class="section-tag">— Povestea noastră</p>
+      <h2>De ce <em>AutoMarket?</em></h2>
+      <p>Suntem mai mult decât un showroom. AutoMarket înseamnă transparență, calitate și respect față de client. Din 2012 am ajutat mii de oameni să găsească mașina potrivită, la prețul corect.</p>
+      <p>Echipa noastră de experți te ghidează de la selecție până la semnarea actelor, fără comisioane ascunse și fără surprize neplăcute.</p>
+      <ul class="about-list">
+        <li>✔ Stoc permanent de 800+ mașini</li>
+        <li>✔ Prețuri negociabile & transparente</li>
+        <li>✔ Livrare în toată Moldova</li>
+        <li>✔ Suport post-vânzare 24/7</li>
+      </ul>
+      <a href="#contact" class="btn-primary">Contactează-ne acum</a>
+    </div>
+  </section>
+
+  <!-- TESTIMONIALE -->
+  <section class="testimonials-section">
+    <div class="section-header">
+      <p class="section-tag">— Ce spun clienții</p>
+      <h2>Recenzii <em>reale</em></h2>
+    </div>
+    <div class="testimonials-track" id="testTrack">
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Am cumpărat un BMW Serie 5 și sunt extrem de mulțumit. Procesul a fost rapid, prețul corect și mașina în stare perfectă."</p>
+        <div class="tcard-author"><img src="https://i.pravatar.cc/60?img=12" alt="" /><div><strong>Alexandru M.</strong><span>Chișinău</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Cel mai serios dealer cu care am lucrat. Mi-au găsit exact mașina dorită și au rezolvat toate actele în 2 zile."</p>
+        <div class="tcard-author"><img src="https://i.pravatar.cc/60?img=25" alt="" /><div><strong>Maria C.</strong><span>Bălți</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Finanțare aprobată în 24 ore, test drive acasă la mine și livrare în aceeași zi. AutoMarket e cu adevărat diferit!"</p>
+        <div class="tcard-author"><img src="https://i.pravatar.cc/60?img=33" alt="" /><div><strong>Ion P.</strong><span>Orhei</span></div></div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">★★★★★</div>
+        <p>"Am schimbat mașina veche și am primit o ofertă excelentă. Recomand cu toată inima AutoMarket."</p>
+        <div class="tcard-author"><img src="https://i.pravatar.cc/60?img=47" alt="" /><div><strong>Svetlana D.</strong><span>Cahul</span></div></div>
+      </div>
+    </div>
+    <div class="test-dots" id="testDots"></div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="contact-section" id="contact">
+    <div class="contact-info">
+      <p class="section-tag">— Suntem aproape</p>
+      <h2>Contactează-ne</h2>
+      <div class="ci-item">
+        <span class="ci-icon">📍</span>
+        <div><strong>Adresă</strong><p>Str. Mașinilor 14, Chișinău, Moldova</p></div>
+      </div>
+      <div class="ci-item">
+        <span class="ci-icon">📞</span>
+        <div><strong>Telefon</strong><p>+373 22 123 456</p></div>
+      </div>
+      <div class="ci-item">
+        <span class="ci-icon">✉️</span>
+        <div><strong>Email</strong><p>contact@automarket.md</p></div>
+      </div>
+      <div class="ci-item">
+        <span class="ci-icon">🕐</span>
+        <div><strong>Program</strong><p>Lun–Sâm: 09:00 – 19:00</p></div>
+      </div>
+    </div>
+    <form class="contact-form" id="contactForm" onsubmit="handleSubmit(event)">
+      <h3>Trimite un mesaj</h3>
+      <div class="cf-row">
+        <input type="text" placeholder="Numele tău" required />
+        <input type="tel" placeholder="Telefon" required />
+      </div>
+      <input type="email" placeholder="Email" required />
+      <textarea placeholder="Mesajul tău..." rows="5" required></textarea>
+      <button type="submit" class="btn-primary full">Trimite Mesajul</button>
+      <p class="form-success" id="formSuccess">✔ Mesaj trimis! Te contactăm în curând.</p>
+    </form>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <div class="footer-logo">AUTO<span>MARKET</span></div>
+        <p>Partenerul tău de încredere în achiziția auto din Moldova.</p>
+        <div class="social-links">
+          <a href="#" aria-label="Facebook">f</a>
+          <a href="#" aria-label="Instagram">in</a>
+          <a href="#" aria-label="YouTube">yt</a>
+        </div>
+      </div>
+      <div class="footer-links">
+        <div class="fl-col">
+          <h4>Companie</h4>
+          <a href="#despre">Despre noi</a>
+          <a href="#servicii">Servicii</a>
+          <a href="#">Cariere</a>
+          <a href="#">Blog</a>
+        </div>
+        <div class="fl-col">
+          <h4>Mașini</h4>
+          <a href="#">Berlină</a>
+          <a href="#">SUV</a>
+          <a href="#">Electrice</a>
+          <a href="#">Hybrid</a>
+        </div>
+        <div class="fl-col">
+          <h4>Legal</h4>
+          <a href="#">Termeni</a>
+          <a href="#">Confidențialitate</a>
+          <a href="#">Cookie-uri</a>
+        </div>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>© 2025 AutoMarket Moldova. Toate drepturile rezervate.</p>
+    </div>
+  </footer>
+
+  <script src="cars-data.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>
